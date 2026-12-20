@@ -1,7 +1,8 @@
 import argparse
 import os
+import re
 import sys
-from typing import List, Optional
+from typing import List, Optional, Pattern
 
 from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import (
@@ -124,6 +125,15 @@ def _check_git_revisions(git_revisions: str) -> str:
         )
         raise argparse.ArgumentTypeError(message)
     return git_revisions
+
+
+def _compile_requirements_regex(value: str) -> Pattern[str]:
+    try:
+        return re.compile(value)
+    except re.error as error:
+        raise argparse.ArgumentTypeError(
+            f"Invalid requirement UID regex {value!r}: {error}"
+        ) from error
 
 
 def _parse_fields(fields: str) -> List[str]:
@@ -276,6 +286,13 @@ class ExportCLICommand(BaseCLICommand):
                 "HTTP downloads."
             ),
         )
+        command_parser_export.add_argument(
+            "--requirements-regex",
+            type=_compile_requirements_regex,
+            nargs="*",
+            action="extend",
+            help="Match requirement UID prefixes for ECL export.",
+        )
         add_config_argument(command_parser_export)
 
     def __init__(self, args: argparse.Namespace) -> None:
@@ -291,7 +308,10 @@ class ExportCLICommand(BaseCLICommand):
             export_config
         )
         if "ecl" in export_config.formats:
-            project_config.formats = [*project_config.formats, ECLFormat()]
+            project_config.formats = [
+                *project_config.formats,
+                ECLFormat(tuple(export_config.requirements_regex or ())),
+            ]
         parallelization_value = (
             "Disabled" if export_config.no_parallelization else "Enabled"
         )

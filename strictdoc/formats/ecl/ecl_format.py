@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Pattern, Tuple
 
 from strictdoc.core.format import ExportContext, Format
 from strictdoc.formats.sdoc.models.document import SDocDocument
@@ -8,6 +8,11 @@ from strictdoc.formats.sdoc.models.node import SDocNode
 
 
 class ECLFormat(Format):
+    def __init__(
+        self, requirements_regex: Tuple[Pattern[str], ...] = ()
+    ) -> None:
+        self.requirements_regex = requirements_regex
+
     @staticmethod
     def handles() -> List[str]:
         return ["ecl"]
@@ -66,7 +71,13 @@ class ECLFormat(Format):
             for node, _ in document_iterator.all_content():
                 if isinstance(node, SDocNode) and node.is_normative_node():
                     uid = node.reserved_uid
-                    if uid:
+                    if uid and (
+                        not self.requirements_regex
+                        or any(
+                            pattern.match(uid)
+                            for pattern in self.requirements_regex
+                        )
+                    ):
                         requirement_uids.append(uid)
 
             output = ""

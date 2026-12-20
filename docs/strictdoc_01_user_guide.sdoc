@@ -3034,6 +3034,16 @@ STATEMENT: >>>
 Use ``strictdoc export docs/ --formats=ecl`` to export requirement UIDs.
 StrictDoc writes one ``.sdoc.ecl`` file per document to the output directory.
 Documents must have distinct base filenames.
+
+Use ``--requirements-regex`` to select requirement UIDs for ECL export.
+
+.. code:: text
+
+    strictdoc export docs/ --formats=ecl --requirements-regex '^REQ-' '^SAFE-'
+
+StrictDoc matches each pattern from the start of the UID. A requirement
+can match at any nesting level. Overlapping patterns emit the UID once.
+With no patterns, the export includes every requirement that has a UID.
 <<<
 
 [[/SECTION]]

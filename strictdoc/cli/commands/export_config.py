@@ -1,5 +1,5 @@
 import os
-from typing import List, Optional, Tuple
+from typing import List, Optional, Pattern, Tuple
 
 from strictdoc.cli.base_command import CLIValidationError
 from strictdoc.helpers.auto_described import auto_described
@@ -33,6 +33,7 @@ class ExportCLICommandConfig:
         chromedriver: Optional[str],
         chrome_binary: Optional[str],
         disable_ssl_check: bool,
+        requirements_regex: Optional[List[Pattern[str]]] = None,
     ):
         assert isinstance(input_paths, list), f"{input_paths}"
         self.debug: bool = debug
@@ -58,6 +59,9 @@ class ExportCLICommandConfig:
         self.chromedriver: Optional[str] = chromedriver
         self.chrome_binary: Optional[str] = chrome_binary
         self.disable_ssl_check: bool = disable_ssl_check
+        self.requirements_regex: Optional[List[Pattern[str]]] = (
+            requirements_regex
+        )
 
     def get_path_to_config(self) -> str:
         # FIXME: The control flow can be improved.

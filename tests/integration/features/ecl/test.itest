@@ -8,3 +8,16 @@ ALL-NEXT: GROUP-1,
 ALL-NEXT: REQ-CHILD
 ALL-EMPTY:
 ALL-NEXT: -doc_end
+
+RUN: %strictdoc export %S/input.sdoc --formats=ecl --output-dir %T/filtered --requirements-regex '^REQ-CH' '^REQ-CHILD$' --requirements-regex '^REQ-TOP$'
+RUN: filecheck %s < %T/filtered/input.sdoc.ecl --check-prefix FILTERED --dump-input=fail
+
+FILTERED: -requirements_list+=
+FILTERED-NEXT: REQ-TOP,
+FILTERED-NEXT: REQ-CHILD
+FILTERED-EMPTY:
+FILTERED-NEXT: -doc_end
+
+RUN: %expect_exit 2 %strictdoc export %S/input.sdoc --formats=ecl --requirements-regex '[' | filecheck %s --check-prefix INVALID --dump-input=fail
+
+INVALID: argument --requirements-regex: Invalid requirement UID regex '['
