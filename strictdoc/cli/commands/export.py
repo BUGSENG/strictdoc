@@ -11,6 +11,7 @@ from strictdoc.cli.commands._shared import (
 )
 from strictdoc.cli.commands.export_config import ExportCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
+from strictdoc.formats.ecl.ecl_format import ECLFormat
 from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.helpers.garbage_collector import create_long_lived_objects
 from strictdoc.helpers.parallelizer import Parallelizer
@@ -27,6 +28,7 @@ EXPORT_FORMATS = [
     "sdoc",
     "doxygen",
     "spdx",
+    "ecl",
 ]
 
 
@@ -288,6 +290,8 @@ class ExportCLICommand(BaseCLICommand):
         project_config = ProjectConfigLoader.load_using_export_config(
             export_config
         )
+        if "ecl" in export_config.formats:
+            project_config.formats = [*project_config.formats, ECLFormat()]
         parallelization_value = (
             "Disabled" if export_config.no_parallelization else "Enabled"
         )

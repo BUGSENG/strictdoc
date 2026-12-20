@@ -3025,6 +3025,20 @@ MID: 3e761d05262f44d29f48476c89ce3ca2
 TITLE: Export formats
 
 [[SECTION]]
+MID: 84cbb7d5fbe44ccc9608e7f8aab0fd46
+TITLE: ECL export
+
+[TEXT]
+MID: 624c64d79fe1455fa23100837a240ad1
+STATEMENT: >>>
+Use ``strictdoc export docs/ --formats=ecl`` to export requirement UIDs.
+StrictDoc writes one ``.sdoc.ecl`` file per document to the output directory.
+Documents must have distinct base filenames.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 110260c57dbb47da87662686bc73d6e7
 TITLE: HTML documentation tree by StrictDoc
 

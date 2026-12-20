@@ -1,0 +1,10 @@
+RUN: %strictdoc export %S/input.sdoc --formats=ecl --output-dir %T/all
+RUN: filecheck %s < %T/all/input.sdoc.ecl --check-prefix ALL --dump-input=fail
+
+ALL: -doc_begin={{.*}}Automatically extracted from {{.*}}input.sdoc
+ALL: -requirements_list+=
+ALL-NEXT: REQ-TOP,
+ALL-NEXT: GROUP-1,
+ALL-NEXT: REQ-CHILD
+ALL-EMPTY:
+ALL-NEXT: -doc_end

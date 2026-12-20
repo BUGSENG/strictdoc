@@ -1,0 +1,52 @@
+[DOCUMENT]
+TITLE: ECL export
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: GROUP
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+
+[REQUIREMENT]
+UID: REQ-TOP
+STATEMENT: Top-level requirement.
+
+[[SECTION]]
+UID: REQ-SECTION
+TITLE: Nested requirements
+
+[[GROUP]]
+UID: GROUP-1
+
+[REQUIREMENT]
+UID: REQ-CHILD
+STATEMENT: Nested requirement.
+
+[REQUIREMENT]
+STATEMENT: Requirement without a UID.
+
+[[/GROUP]]
+
+[[/SECTION]]
