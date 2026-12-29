@@ -113,7 +113,8 @@ dependencies = [
     "uvicorn[standard] >= 0.14.0",
     "WebSockets",
     # Watching project files for the server's --watch live-reload.
-    "watchdog >= 2.1.7",
+    "watchdog < 7; python_version < '3.11'",
+    "watchdog >= 7, < 8; python_version >= '3.11'",
 
     # HTML2PDF dependencies
     "html2pdf4doc == 0.1.2",
